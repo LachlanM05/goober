@@ -1,0 +1,54 @@
+{
+    "category": [
+        { "id": "customIDhere", "name": "Browser Display Name Here", "file": "server/path/here/asset.png", "mode": "white(replaceallwhite)/none(donothing)"}
+    ],
+    "background": [
+        { "id": "grey", "name": "Grey", "file": "assets/bg/greybackground.png", "mode": "none" },
+        { "id": "white", "name": "White", "file": "assets/bg/whitebackground.png", "mode": "none" },
+        { "id": "party", "name": "PARTYYYYYY!!!!", "file": "assets/bg/party.png", "mode": "none" },
+        { "id": "diy", "name": "Do It Yourself", "file": "assets/bg/whitebackground.png", "mode": "white"},
+        { "id": "none", "name": "None", "file": "assets/bg/none.png", "mode": "none"},
+        { "id": "eighties", "name": "Eighties", "file": "assets/bg/80sbg.png", "mode": "none" }
+    ],
+    "head": [
+        { "id": "circleface", "name": "Circle Head", "file": "assets/head/circleface.png", "mode": "white" },
+        { "id": "troll", "name": "Troll Face", "file": "assets/head/troll.png", "mode": "white" },
+        { "id": "cloud", "name": "Cloud Head", "file": "assets/head/cloud.png", "mode": "white" },
+        { "id": "square", "name": "Square Head", "file": "assets/head/square.png", "mode": "white" },
+        { "id": "kite", "name": "Kite Head", "file": "assets/head/kite.png", "mode": "white" }
+    ],
+    "hair": [
+        { "id": "worstohiobarber", "name": "Average Ohio Barber Cut", "file": "assets/hair/worstohiobarber.png", "mode": "white" },
+        { "id": "none", "name": "None", "file": "assets/hair/none.png", "mode": "none" }
+    ],
+    "brows": [
+        { "id": "angy-brows", "name": "Angy Brows", "file": "assets/brows/angy.png", "mode": "white" },
+        { "id": "none", "name": "None", "file": "assets/brows/none.png", "mode": "none" },
+        { "id": "mono", "name": "Monobrow", "file": "assets/brows/mono.png", "mode": "white"},
+        { "id": "straight", "name": "Straight", "file": "assets/brows/straight.png", "mode": "white" },
+        { "id": "question", "name": "Questioning", "file": "assets/brows/questioning.png", "mode": "white" }
+    ],
+    "eyes": [
+        { "id": "defaultdan", "name": "Default Dan", "file": "assets/eyes/defaultdan.png", "mode": "white" },
+        { "id": "none", "name": "None", "file": "assets/eyes/none.png", "mode": "none" },
+        { "id": "bigdan", "name": "Big Dan", "file": "assets/eyes/bigdan.png", "mode": "white" },
+        { "id": "beady", "name": "Beady", "file": "assets/eyes/beady.png", "mode": "white" }
+    ],
+    "mouth": [
+        { "id": "mrrrp", "name": "mrrrp", "file": "assets/mouth/mrrrp.png", "mode": "white" },
+        { "id": "colond", "name": "ColonD", "file": "assets/mouth/colond.png", "mode": "white" },
+        { "id": "plain", "name": "Plain", "file": "assets/mouth/plain.png", "mode": "white" },
+        { "id": "sad", "name": "Sad", "file": "assets/mouth/sad.png", "mode": "white" },
+        { "id": "smirk", "name": "Smirk", "file": "assets/mouth/smirk.png", "mode": "white" },
+        { "id": "none", "name": "None", "file": "assets/mouth/none.png", "mode": "none" }
+    ],
+    "accessory": [
+        { "id": "cutebow", "name": "Cute Bow", "file": "assets/accessory/bow.png", "mode": "white" },
+        { "id": "fake-moustache", "name": "Fake Moustache Glasses", "file": "assets/accessory/fakemoustacheglasses.png", "mode": "white"},
+        { "id": "glasses", "name": "Glasses", "file": "assets/accessory/glasses.png", "mode": "white" },
+        { "id": "meta-glasses", "name": "Meta Glasses", "file": "assets/accessory/metaglasses.png", "mode": "white"},
+        { "id": "tiara", "name": "Tiara", "file": "assets/accessory/tiara.png", "mode": "white"},
+        { "id": "crown", "name": "Crown", "file": "assets/accessory/crown.png", "mode": "white"},
+        { "id": "none", "name": "None", "file": "assets/accessory/none.png", "mode": "none" }
+    ]
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Know what you are doing? Check the github repo and contribute! -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Goober Avatar Maker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="theme-button" id="theme-toggle">🌓</button>
+    <nav>
+      <ul>
+        <a href="https://lachlanm05.com">
+          <img alt="website logo" id="site-logo" src="website.png" />
+        </a>
+        <li>
+          <a href="https://lachlanm05.com"> home </a>
+        </li>
+        <li>
+          <a href="https://lachlanm05.com/socials"> socials </a>
+        </li>
+        <li>
+          <a href="https://lachlanm05.com/about"> about </a>
+        </li>
+        <li>
+          <a href="./"> goober </a>
+        </li>
+      </ul>
+    </nav>
+    <header>
+      <h1>Goober Avatar Maker</h1>
+      <p>Go Goober go!</p>
+      <p>Computer Drawn* parts to make your perfect little goober.</p>
+      <sub class="subtext">*NOT AI GENERATED</sub>
+      <!-- KILL AI ARTSIST*-->
+      <!-- *legally i must say this isn't a factual statement, or something i advise doing. -->
+    </header>
+
+    <main>
+      <section class="stage">
+        <canvas
+          id="preview"
+          width="512"
+          height="512"
+          aria-label="Avatar Preview"
+        ></canvas>
+      </section>
+
+      <section class="controls">
+        <div class="row">
+          <label>Background</label>
+          <select id="bgSelect"></select>
+          <input
+            type="color"
+            id="bgTint"
+            value="#0b0d12"
+            title="Background Tint"
+          />
+          <!-- mode white only ^ -->
+          <label><input type="checkbox" id="bgEnable" checked /> Enable</label>
+        </div>
+
+        <!-- existing rows: head, hair, brows, eyes, mouth, accessory -->
+
+        <div class="row">
+          <label>Head</label>
+          <select id="headSelect"></select>
+          <input type="color" id="skinColor" value="#f0c7a8" />
+        </div>
+
+        <div class="row">
+          <label>Hair</label>
+          <select id="hairSelect"></select>
+          <input type="color" id="hairColor" value="#2c2018" />
+        </div>
+
+        <div class="row">
+          <label>Brows</label>
+          <select id="browSelect"></select>
+          <input type="color" id="browColor" value="#2c2018" />
+        </div>
+
+        <div class="row">
+          <label>Eyes</label>
+          <select id="eyeSelect"></select>
+          <input type="color" id="eyeColor" value="#2a2a2a" />
+        </div>
+
+        <div class="row">
+          <label>Mouth</label>
+          <select id="mouthSelect"></select>
+          <input type="color" id="mouthColor" value="#7a3027" />
+        </div>
+
+        <div class="row">
+          <label>Accessory</label>
+          <select id="accessorySelect"></select>
+          <input type="color" id="accessoryColor" value="#2a2a2a" />
+        </div>
+
+        <div class="row compact">
+          <label>PNG Size</label>
+          <input
+            id="exportSize"
+            type="number"
+            min="128"
+            step="128"
+            value="1024"
+          />
+        </div>
+
+        <div class="buttons">
+          <button id="randomBtn">Randomize</button>
+          <button id="loadBtn">Load JSON</button>
+          <button id="exportBtn">Export PNG</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p id="footer-credits">
+          © 2025 LachlanM05 —
+          <span id="footer-random"> loading… </span>
+        </p>
+        <p>
+          <a href="https://lachlanm05.com/privacy_tos"> Privacy &amp; Terms </a>
+          ·
+          <a href="mailto:lachlanm05@gmail.com"> Contact </a>
+          ·
+          <a href="https://github.com/lachlanm05"> GitHub </a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <!-- Footer Random Script  -->
+    <script>
+      (async function () {
+        const target = document.getElementById("footer-random");
+        const fallback = "built with HTML, CSS, and coffee.";
+
+        try {
+          const res = await fetch("/credits.txt", { cache: "no-cache" });
+          if (!res.ok) throw new Error("Failed to load credits.txt");
+          const text = await res.text();
+
+          const lines = text
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(
+              (l, idx) => l && !l.startsWith("#") && idx !== 41 // skip line 42
+            );
+
+          const pick =
+            lines.length > 0
+              ? lines[Math.floor(Math.random() * lines.length)]
+              : fallback;
+
+          target.textContent = pick;
+        } catch (e) {
+          console.error(e);
+          target.textContent = fallback;
+        }
+      })();
+    </script>
+
+    <!-- Main Website's Script Logic here, because I got lazy and didn't want to touch it. -->
+    <script>
+      // === Dark/Light mode from main site ===
+      function setCookie(name, value, days) {
+        const expires = new Date(Date.now() + days * 864e5).toUTCString();
+        document.cookie = `${name}=${encodeURIComponent(
+          value
+        )}; expires=${expires}; path=/`;
+      }
+      function getCookie(name) {
+        return document.cookie.split("; ").reduce((r, v) => {
+          const parts = v.split("=");
+          return parts[0] === name ? decodeURIComponent(parts[1]) : r;
+        }, "");
+      }
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.body.classList.add("dark-mode");
+        } else {
+          document.body.classList.remove("dark-mode");
+        }
+        setCookie("theme", theme, 365);
+      }
+      const savedTheme = getCookie("theme") || "dark";
+      applyTheme(savedTheme);
+      // Toggle button
+      document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const current = document.body.classList.contains("dark-mode")
+              ? "dark"
+              : "light";
+            const next = current === "dark" ? "light" : "dark";
+            applyTheme(next);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
